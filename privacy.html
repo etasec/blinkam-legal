@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blinkam – Privacy Policy</title>
+    <title>Trafcam – Privacy Policy</title>
     <style>
       body {
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -30,38 +30,39 @@
     </style>
   </head>
   <body>
-    <h1>Privacy Policy for Blinkam</h1>
-    <p class="updated">Last updated: 14 November 2026</p>
+    <h1>Privacy Policy for Trafcam</h1>
+    <p class="updated">Last updated: 28 December 2026</p>
 
     <p>
-      Blinkam is an app that warns drivers about speed cameras. This page
-      explains what information the app uses, where it goes, and what you can
-      do about it.
+      Trafcam (formerly Blinkam) is an app that warns drivers about speed
+      cameras that drivers report and rate together. This page explains what
+      information the app uses, where it goes, and what you can do about it.
     </p>
 
     <h2>Short version</h2>
     <ul>
       <li>
-        Blinkam uses your phone's location while the app is open, to show where
+        Trafcam uses your phone's location while the app is open, to show where
         you are and to warn you about cameras ahead.
       </li>
       <li>
-        Your location, your camera reports and your settings stay on your
-        phone. Blinkam has no server, so we never receive them.
+        To load cameras, the app asks our server for the cameras in the map
+        area you look at and in the area around you. These areas are rounded,
+        so they don't show your exact position, and the server does not save
+        them.
+      </li>
+      <li>
+        When you report or rate a camera, our server saves it and shows the
+        camera to other drivers. The app never asks for your name; it uses a
+        random device ID instead.
       </li>
       <li>
         Maps and place search come from Google (Android) or Apple (iPhone).
         They receive what they need to show the map and find places.
       </li>
       <li>
-        If you turn on the simulated drive (a demo), your last position and the
-        demo cameras on the way go to an OpenStreetMap route server to find
-        real roads.
-      </li>
-      <li>
-        To get app updates, newer versions of Blinkam ask Expo's update server
-        for new app code. This sends a random install ID, never your location
-        or reports.
+        To get app updates, Trafcam asks Expo's update server for new app code.
+        This sends a random install ID, never your location or reports.
       </li>
       <li>
         No account, no ads, no analytics, no tracking. We never sell data.
@@ -79,29 +80,49 @@
 
     <h3>Location</h3>
     <p>
-      If you allow it, Blinkam reads your location (precise, if you allow
+      If you allow it, Trafcam reads your location (precise, if you allow
       precise location) while the app is open. It uses it to show your position
       and speed on the map, to find speed cameras near you and warn you before
       you reach them, and to fill in the position when you report a camera.
-      Blinkam does not use your location in the background. Your current
-      location is only kept in the phone's memory while the app runs. It is not
-      saved permanently and not sent to us.
+      Trafcam does not use your location in the background.
+    </p>
+    <p>
+      To find cameras, the app sends our server the map area you look at and
+      the area within about 2.5 km of you. Both areas are rounded outward to a
+      grid of about 1 to 2 km, so they don't show your exact position. The
+      server only uses them to answer and does not save them. Your exact
+      position only reaches our server when you report a camera, as the
+      camera's position.
     </p>
 
     <h3>Camera reports and ratings</h3>
     <p>
-      When you report or rate a camera, Blinkam saves the camera's position,
-      type, direction, speed limit and the time on your phone. In this version,
-      reports and ratings are not shared with other drivers and are not sent to
-      us.
+      When you report a camera, our server saves its position, type, direction
+      and speed limit, and when it was reported. It shows the camera to other
+      drivers until the camera expires or drivers say it is gone. Other drivers
+      never see who reported it. When you rate a camera, the server saves your
+      rating under a code made from your device ID and that camera, so it can't
+      simply list everything one device did. Your phone keeps a list of your
+      own reports so the app can show them to you.
     </p>
 
-    <h3>App ID</h3>
+    <h3>Device ID</h3>
     <p>
-      The first time you open Blinkam, it creates a random ID on your phone. It
-      is only used to tell your own reports and ratings apart from others. It
-      is not linked to your name, phone number or advertising ID, and it stays
-      on your phone.
+      The first time Trafcam connects, our server gives the app a random device
+      ID and a secret key, which the app keeps in your phone's secure storage.
+      The server saves the device ID with the phone type (Android or iPhone),
+      the app version and when it was last used. It uses the ID to check that
+      requests come from the app, to stop abuse (for example too many reports)
+      and to recognise your own reports. The device ID is not linked to your
+      name, phone number or advertising ID.
+    </p>
+
+    <h3>Internet address (IP address)</h3>
+    <p>
+      Like any internet request, the app's requests to our server contain your
+      IP address. The server uses a scrambled form of it to stop abuse and
+      deletes it after at most two days. It doesn't save IP addresses in its
+      database.
     </p>
 
     <h3>Settings</h3>
@@ -112,6 +133,19 @@
 
     <h2>Services from other companies</h2>
     <ul>
+      <li>
+        <strong>Our server:</strong> runs at Hetzner Online GmbH (Germany) in a
+        data centre in Finland.
+      </li>
+      <li>
+        <strong>Cloudflare:</strong> requests to our server pass through
+        Cloudflare, Inc. (USA), which protects the server against attacks.
+        Cloudflare sees your IP address and the requests, including the map
+        areas:
+        <a href="https://www.cloudflare.com/privacypolicy/"
+          >Cloudflare privacy policy</a
+        >.
+      </li>
       <li>
         <strong>Maps:</strong> on Android the map comes from Google Maps, on
         iPhone from Apple Maps. To load the map, your phone sends requests to
@@ -127,8 +161,9 @@
         lookup service (Google on Android, Apple on iPhone).
       </li>
       <li>
-        <strong>Roads for the simulated drive:</strong> only when you turn on
-        <strong>Home → Settings → Demo → Simulated drive</strong>, Blinkam
+        <strong>Roads for the simulated drive (test versions only):</strong>
+        only when you turn on
+        <strong>Home → Settings → Demo → Simulated drive</strong>, Trafcam
         sends your last known position and the positions of the demo cameras on
         the way to the free OpenStreetMap route server of FOSSGIS e.V.
         (Germany), to find a route along real roads. Like any internet request,
@@ -139,7 +174,7 @@
         >.
       </li>
       <li>
-        <strong>App updates:</strong> versions of Blinkam released after 14
+        <strong>App updates:</strong> versions of Trafcam released after 14
         November 2026 ask the update server of Expo (650 Industries, Inc., USA)
         each time they start whether newer app code is available, and download
         it if so. This request contains a random install ID that is only used
@@ -159,17 +194,62 @@
 
     <h2>What we don't do</h2>
     <p>
-      Blinkam has no user accounts, shows no ads, contains no analytics or
-      tracking tools, and does not sell or share personal data.
+      Trafcam has no user accounts, shows no ads, contains no analytics or
+      tracking tools, and never sells personal data or uses it for advertising.
     </p>
 
-    <h2>How long data is kept and how to delete it</h2>
+    <h2>Why we are allowed to use this data</h2>
     <p>
-      Everything Blinkam saves stays on your phone until you delete it. To
-      delete your reports and ratings, open <strong>Home → Settings →
-      Reset demo data</strong>. Uninstalling the app deletes everything. You can
-      turn off location access at any time in your phone's settings; the map
-      and warnings then can't follow your position.
+      We use your location, reports, ratings and device ID to provide the app
+      you asked for (Article 6(1)(b) GDPR). We use the device ID and the
+      scrambled IP address to protect the service against abuse, which is our
+      legitimate interest (Article 6(1)(f) GDPR). The app only reads your
+      location after you allow it on your phone.
+    </p>
+
+    <h2 id="delete-data">How long data is kept and how to delete it</h2>
+    <p>
+      On your phone, Trafcam keeps your settings, your device ID and the list
+      of your own reports. Uninstalling the app deletes them; on an iPhone, the
+      device ID can stay in the phone's secure storage and be used again if you
+      install Trafcam again. You can turn off location access at any time in
+      your phone's settings; the map and warnings then can't follow your
+      position.
+    </p>
+    <p>On our server:</p>
+    <ul>
+      <li>
+        Reported cameras are deleted 30 days after they expire or are removed.
+        Fixed cameras have no end date; they stay until they are removed.
+      </li>
+      <li>Ratings are deleted together with their camera.</li>
+      <li>
+        The change history of a camera, which contains no device IDs, is
+        deleted after 90 days.
+      </li>
+      <li>Device IDs that are not used for 180 days are deleted.</li>
+      <li>Scrambled IP addresses are deleted after at most two days.</li>
+    </ul>
+    <p>To have your data deleted from our server sooner:</p>
+    <ol>
+      <li>
+        Write to
+        <a href="mailto:blinkam.team@gmail.com">blinkam.team@gmail.com</a>
+        with the subject "Delete my Trafcam data".
+      </li>
+      <li>
+        Because Trafcam doesn't know who you are, tell us roughly when and
+        where you reported or rated cameras, so we can find them.
+      </li>
+      <li>
+        We delete those reports and ratings and confirm by email within one
+        month.
+      </li>
+    </ol>
+    <p>
+      Test versions without our server keep reports and ratings only on your
+      phone. You can delete them in <strong>Home → Settings → Reset demo
+      data</strong>.
     </p>
 
     <h2>Your rights</h2>
@@ -177,21 +257,18 @@
       Under data protection law, such as the EU General Data Protection
       Regulation (GDPR), you have the right to ask about, correct or delete
       personal data about you, to restrict or object to its use, and to
-      withdraw your consent. Because Blinkam keeps your data on your phone, you
-      can do most of this yourself as described above. For anything else,
-      write to
+      withdraw your consent. Write to
       <a href="mailto:blinkam.team@gmail.com">blinkam.team@gmail.com</a>. You
       also have the right to complain to a data protection authority.
     </p>
 
     <h2>Children</h2>
-    <p>Blinkam is made for drivers and is not directed at children.</p>
+    <p>Trafcam is made for drivers and is not directed at children.</p>
 
     <h2>Changes to this policy</h2>
     <p>
-      We will update this page before Blinkam adds features that send data to a
-      server (for example sharing camera reports with other drivers) or shows
-      ads. The date at the top shows the latest change.
+      We will update this page before Trafcam starts using data in new ways.
+      The date at the top shows the latest change.
     </p>
   </body>
 </html>
